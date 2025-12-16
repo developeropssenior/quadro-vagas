@@ -1,127 +1,170 @@
-import { FileEdit, UserPlus, CheckCircle, AlertCircle, Clock } from "lucide-react";
+/**
+ * Timeline de Atividades Recentes
+ * Exibe últimas 7 atividades conforme PRD Parte 9
+ */
+
+import { useState, useEffect } from "react";
+import { UserPlus, UserMinus, CheckCircle, XCircle, RefreshCw, TrendingUp, TrendingDown } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { format } from "date-fns";
+import { ptBR } from "date-fns/locale";
+import { ActivityHistorySlideIn } from "./ActivityHistorySlideIn";
+import { Button } from "@/components/ui/button";
 
 interface Activity {
   id: string;
-  type: "edit" | "create" | "approve" | "reject" | "pending";
-  title: string;
-  description: string;
-  user: string;
-  time: string;
+  type: "admissao" | "desligamento" | "proposta_aprovada" | "proposta_rejeitada" | "normalizacao";
+  data: Date;
+  hora: string;
+  descricao: string;
+  operacao?: "aumento" | "diminuicao"; // Para indicar ↑ ou ↓
 }
 
-const activities: Activity[] = [
+// Mock data - substituir por chamada real à API
+const mockActivities: Activity[] = [
   {
     id: "1",
-    type: "approve",
-    title: "Proposta aprovada",
-    description: "Proposta #1234 - Aumento de vagas DEV001",
-    user: "Carlos Mendes",
-    time: "Há 5 minutos",
+    type: "admissao",
+    data: new Date(),
+    hora: "14:35",
+    descricao: "Admissão de João Carlos - Analista de Sistemas",
+    operacao: "aumento",
   },
   {
     id: "2",
-    type: "edit",
-    title: "Quadro atualizado",
-    description: "DEV002 - Vagas alteradas de 5 para 7",
-    user: "Maria Silva",
-    time: "Há 1 hora",
+    type: "desligamento",
+    data: new Date(Date.now() - 2 * 60 * 60 * 1000),
+    hora: "10:20",
+    descricao: "Desligamento de Maria Silva - Assistente Administrativo",
+    operacao: "diminuicao",
   },
   {
     id: "3",
-    type: "create",
-    title: "Novo posto criado",
-    description: "GER003 - Gerente de Projetos III",
-    user: "Ana Paula",
-    time: "Há 2 horas",
+    type: "proposta_aprovada",
+    data: new Date(Date.now() - 24 * 60 * 60 * 1000),
+    hora: "16:45",
+    descricao: "Proposta de Inclusão Aprovada - 5 vagas no RH",
+    operacao: "aumento",
   },
   {
     id: "4",
-    type: "pending",
-    title: "Aguardando aprovação",
-    description: "Proposta #1235 - Transferência de vagas",
-    user: "João Costa",
-    time: "Há 3 horas",
+    type: "proposta_rejeitada",
+    data: new Date(Date.now() - 24 * 60 * 60 * 1000),
+    hora: "09:15",
+    descricao: "Proposta de Exclusão Rejeitada - TI",
   },
   {
     id: "5",
-    type: "reject",
-    title: "Proposta rejeitada",
-    description: "Proposta #1230 - Exclusão de posto GER001",
-    user: "Diretor TI",
-    time: "Há 5 horas",
+    type: "normalizacao",
+    data: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000),
+    hora: "22:00",
+    descricao: "Normalização Efetivo→Previsto - 12 postos afetados",
   },
 ];
 
 const iconMap = {
-  edit: FileEdit,
-  create: UserPlus,
-  approve: CheckCircle,
-  reject: AlertCircle,
-  pending: Clock,
+  admissao: UserPlus,
+  desligamento: UserMinus,
+  proposta_aprovada: CheckCircle,
+  proposta_rejeitada: XCircle,
+  normalizacao: RefreshCw,
 };
 
-const colorMap = {
-  edit: "bg-info text-info-foreground",
-  create: "bg-success text-success-foreground",
-  approve: "bg-success text-success-foreground",
-  reject: "bg-danger text-danger-foreground",
-  pending: "bg-warning text-warning-foreground",
+const iconLabels = {
+  admissao: "👤",
+  desligamento: "👋",
+  proposta_aprovada: "✅",
+  proposta_rejeitada: "❌",
+  normalizacao: "🔄",
 };
 
 export function ActivityTimeline() {
-  return (
-    <div className="bg-card rounded-xl border border-border shadow-sds-low animate-fade-in">
-      <div className="p-4 border-b border-border">
-        <h3 className="font-semibold text-foreground">Atividades Recentes</h3>
-      </div>
-      
-      <div className="p-4">
-        <div className="space-y-4">
-          {activities.map((activity, index) => {
-            const Icon = iconMap[activity.type];
-            return (
-              <div
-                key={activity.id}
-                className="flex gap-3 animate-slide-up"
-                style={{ animationDelay: `${index * 50}ms` }}
-              >
-                <div className="relative">
-                  <div
-                    className={cn(
-                      "h-8 w-8 rounded-full flex items-center justify-center",
-                      colorMap[activity.type]
-                    )}
-                  >
-                    <Icon className="h-4 w-4" />
-                  </div>
-                  {index < activities.length - 1 && (
-                    <div className="absolute top-8 left-1/2 -translate-x-1/2 w-0.5 h-full bg-border" />
-                  )}
-                </div>
-                
-                <div className="flex-1 pb-4">
-                  <p className="text-sm font-medium text-foreground">
-                    {activity.title}
-                  </p>
-                  <p className="text-sm text-muted-foreground">
-                    {activity.description}
-                  </p>
-                  <div className="flex items-center gap-2 mt-1">
-                    <span className="text-xs text-muted-foreground">
-                      {activity.user}
-                    </span>
-                    <span className="text-xs text-muted-foreground">•</span>
-                    <span className="text-xs text-muted-foreground">
-                      {activity.time}
-                    </span>
-                  </div>
-                </div>
-              </div>
-            );
-          })}
+  const [activities, setActivities] = useState<Activity[]>(mockActivities.slice(0, 7));
+  const [isHistoryOpen, setIsHistoryOpen] = useState(false);
+
+  // Atualização automática a cada 5 minutos
+  useEffect(() => {
+    const interval = setInterval(() => {
+      // TODO: Buscar atividades reais da API
+      setActivities(mockActivities.slice(0, 7));
+    }, 5 * 60 * 1000);
+
+    return () => clearInterval(interval);
+  }, []);
+
+  if (activities.length === 0) {
+    return (
+      <div className="bg-card rounded-xl border border-border shadow-sds-low animate-fade-in">
+        <div className="p-4 border-b border-border">
+          <h3 className="font-semibold text-foreground">Atividades Recentes</h3>
+        </div>
+        <div className="p-8 text-center">
+          <span className="text-4xl mb-2 block">📭</span>
+          <p className="text-sm text-muted-foreground">
+            Nenhuma atividade recente registrada
+          </p>
         </div>
       </div>
-    </div>
+    );
+  }
+
+  return (
+    <>
+      <div className="bg-card rounded-xl border border-border shadow-sds-low animate-fade-in">
+        <div className="p-4 border-b border-border">
+          <h3 className="font-semibold text-foreground">Atividades Recentes</h3>
+        </div>
+        
+        <div className="p-4">
+          <div className="space-y-3">
+            {activities.map((activity) => {
+              const Icon = iconMap[activity.type];
+              const iconLabel = iconLabels[activity.type];
+              
+              return (
+                <div
+                  key={activity.id}
+                  className="flex items-start gap-3 text-sm"
+                >
+                  <span className="text-lg">{iconLabel}</span>
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <span className="text-muted-foreground">
+                        {format(activity.data, "dd/MM/yyyy", { locale: ptBR })}
+                      </span>
+                      <span className="text-muted-foreground">|</span>
+                      <span className="text-muted-foreground">{activity.hora}</span>
+                      <span className="text-muted-foreground">|</span>
+                      <span className="text-foreground">{activity.descricao}</span>
+                      {activity.operacao && (
+                        <span className="text-muted-foreground">
+                          {activity.operacao === "aumento" ? "📈" : "📉"}
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+          
+          <div className="mt-4 pt-4 border-t border-border">
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => setIsHistoryOpen(true)}
+              className="w-full justify-center text-muted-foreground hover:text-foreground"
+            >
+              Ver todas as atividades →
+            </Button>
+          </div>
+        </div>
+      </div>
+
+      <ActivityHistorySlideIn
+        isOpen={isHistoryOpen}
+        onClose={() => setIsHistoryOpen(false)}
+      />
+    </>
   );
 }

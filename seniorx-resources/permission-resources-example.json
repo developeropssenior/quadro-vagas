@@ -1,0 +1,152 @@
+{
+    "domain" : "platform",
+    "domainLabel" : "platform.authorization.platform_label",
+    "domainDescription" : "platform.authorization.platform_description",
+    "service" : "accesscontrol",
+    "label" : "platform.authorization.platform_accesscontrol_label",
+    "description" : "platform.authorization.platform_accesscontrol_description",
+    "resources" : [
+        {
+            "name" : "namedUser",
+            "label" : "platform.authorization.platform_accesscontrol_apis_namedUser_label",
+            "description" : "platform.authorization.platform_accesscontrol_apis_namedUser_description",
+            "URI" : "res://senior.com.br/platform/accesscontrol/apis/namedUser",
+            "actions" : [
+                {
+                    "name" : "Criar",
+                    "label" : "platform.authorization.platform_accesscontrol_create_label"
+                },
+                {
+                    "name" : "Obter",
+                    "label" : "platform.authorization.platform_accesscontrol_retrieve_label"
+                },
+                {
+                    "name" : "Excluir",
+                    "label" : "platform.authorization.platform_accesscontrol_delete_label"
+                },
+                {
+                    "name" : "Listar",
+                    "label" : "platform.authorization.platform_accesscontrol_list_label"
+                }
+            ]
+        },
+        {
+            "name" : "module",
+            "label" : "platform.authorization.platform_accesscontrol_apis_module_label",
+            "description" : "platform.authorization.platform_accesscontrol_apis_module_description",
+            "master" : true,
+            "URI" : "res://senior.com.br/platform/accesscontrol/apis/module",
+            "actions" : [
+                {
+                    "name" : "Criar",
+                    "label" : "platform.authorization.platform_accesscontrol_create_label"
+                },
+                {
+                    "name": "Atualizar",
+                    "label": "platform.authorization.platform_accesscontrol_update_label"
+                },
+                {
+                    "name" : "Obter",
+                    "label" : "platform.authorization.platform_accesscontrol_retrieve_label"
+                },
+                {
+                    "name" : "Excluir",
+                    "label" : "platform.authorization.platform_accesscontrol_delete_label"
+                },
+                {
+                    "name" : "Listar",
+                    "label" : "platform.authorization.platform_accesscontrol_list_label"
+                }
+            ]
+        },
+        {
+            "name" : "resource",
+            "label" : "platform.authorization.platform_accesscontrol_apis_resource_label",
+            "description" : "platform.authorization.platform_accesscontrol_apis_resource_description",
+            "master" : true,
+            "URI" : "res://senior.com.br/platform/accesscontrol/apis/resource",
+            "actions" : [
+                {
+                    "name" : "Criar",
+                    "label" : "platform.authorization.platform_accesscontrol_create_label"
+                },
+                {
+                    "name" : "Obter",
+                    "label" : "platform.authorization.platform_accesscontrol_retrieve_label"
+                },
+                {
+                    "name" : "Excluir",
+                    "label" : "platform.authorization.platform_accesscontrol_delete_label"
+                },
+                {
+                    "name" : "Listar",
+                    "label" : "platform.authorization.platform_accesscontrol_list_label"
+                }
+            ]
+        },
+        {
+            "name" : "Verificar se o usuário está nomeado para o recurso",
+            "label" : "platform.authorization.platform_accesscontrol_check_named_user_label",
+            "description" : "platform.authorization.platform_accesscontrol_check_named_user_description",
+            "URI" : "res://senior.com.br/platform/accesscontrol/checkNamedUserForResource",
+            "actions" : [
+                {
+                    "name" : "Visualizar",
+                    "label" : "platform.authorization.platform_accesscontrol_view_label"
+                }
+            ]
+        },
+        {
+            "name" : "Registrar recursos no módulo",
+            "label" : "platform.authorization.platform_accesscontrol_register_resources_label",
+            "description" : "platform.authorization.platform_accesscontrol_register_resources_description",
+            "master" : true,
+            "URI" : "res://senior.com.br/platform/accesscontrol/signals/registerResources",
+            "actions" : [
+                {
+                    "name" : "Criar",
+                    "label" : "platform.authorization.platform_accesscontrol_create_label"
+                }
+            ]
+        },
+        {
+            "name" : "Alterar a métrica dos usuários nomeados",
+            "label" : "platform.authorization.platform_accesscontrol_change_named_user_metric_label",
+            "description" : "platform.authorization.platform_accesscontrol_change_named_user_metric_description",
+            "master" : true,
+            "URI" : "res://senior.com.br/platform/accesscontrol/changeNamedUserMetric",
+            "actions" : [
+                {
+                    "name" : "Alterar",
+                    "label" : "platform.authorization.platform_accesscontrol_change_label"
+                }
+            ]
+        },
+        {
+            "name" : "Remover os recursos de um módulo",
+            "label" : "platform.authorization.platform_accesscontrol_remove_resources_by_product_label",
+            "description" : "platform.authorization.platform_accesscontrol_remove_resources_by_product_description",
+            "URI" : "res://senior.com.br/platform/accesscontrol/removeResourcesByProduct",
+            "master" : true,
+            "actions" : [
+                {
+                    "name" : "Excluir",
+                    "label" : "platform.authorization.platform_accesscontrol_delete_label"
+                }
+            ]
+        },
+        {
+            "name" : "Verificar se a métrica possui usuários nomeados",
+            "label" : "platform.authorization.platform_accesscontrol_verify_metric_has_named_users_label",
+            "description" : "platform.authorization.platform_accesscontrol_verify_metric_has_named_users_description",
+            "master" : true,
+            "URI" : "res://senior.com.br/platform/accesscontrol/verifyMetricHasNamedUsers",
+            "actions" : [
+                {
+                    "name" : "Visualizar",
+                    "label" : "platform.authorization.platform_accesscontrol_view_label"
+                }
+            ]
+        }
+    ]
+}

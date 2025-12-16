@@ -1,0 +1,318 @@
+{
+  "resources": [
+    {
+      "uri": "res://senior.com.br/hcm/quadro-vagas/dashboard",
+      "name": "dashboard",
+      "label": "Dashboard",
+      "description": "Dashboard executivo com KPIs e indicadores",
+      "actions": [
+        {
+          "name": "Visualizar",
+          "label": "Visualizar Dashboard",
+          "master": false,
+          "hasAttributes": false,
+          "locked": false
+        },
+        {
+          "name": "Administrar",
+          "label": "Administrar Dashboard",
+          "master": false,
+          "hasAttributes": false,
+          "locked": false
+        }
+      ],
+      "domainName": "hcm",
+      "serviceName": "quadro-vagas"
+    },
+    {
+      "uri": "res://senior.com.br/hcm/quadro-vagas/quadro",
+      "name": "quadro",
+      "label": "Quadro de Lotação",
+      "description": "Gestão do quadro de vagas e postos de trabalho",
+      "actions": [
+        {
+          "name": "Visualizar",
+          "label": "Visualizar Quadro",
+          "master": false,
+          "hasAttributes": false,
+          "locked": false
+        },
+        {
+          "name": "Criar",
+          "label": "Criar Vagas/Postos",
+          "master": false,
+          "hasAttributes": false,
+          "locked": false
+        },
+        {
+          "name": "Atualizar",
+          "label": "Atualizar Vagas/Postos",
+          "master": false,
+          "hasAttributes": false,
+          "locked": false
+        },
+        {
+          "name": "Excluir",
+          "label": "Excluir Vagas/Postos",
+          "master": false,
+          "hasAttributes": false,
+          "locked": false
+        },
+        {
+          "name": "Administrar",
+          "label": "Administrar Quadro de Lotação",
+          "master": false,
+          "hasAttributes": false,
+          "locked": false
+        }
+      ],
+      "domainName": "hcm",
+      "serviceName": "quadro-vagas"
+    },
+    {
+      "uri": "res://senior.com.br/hcm/quadro-vagas/propostas",
+      "name": "propostas",
+      "label": "Propostas de Alteração",
+      "description": "Fluxo de aprovação de alterações no quadro",
+      "actions": [
+        {
+          "name": "Visualizar",
+          "label": "Visualizar Propostas",
+          "master": false,
+          "hasAttributes": false,
+          "locked": false
+        },
+        {
+          "name": "Criar",
+          "label": "Criar Proposta",
+          "master": false,
+          "hasAttributes": false,
+          "locked": false
+        },
+        {
+          "name": "Aprovar",
+          "label": "Aprovar Proposta",
+          "master": false,
+          "hasAttributes": false,
+          "locked": false
+        },
+        {
+          "name": "Rejeitar",
+          "label": "Rejeitar Proposta",
+          "master": false,
+          "hasAttributes": false,
+          "locked": false
+        },
+        {
+          "name": "Administrar",
+          "label": "Administrar Propostas",
+          "master": false,
+          "hasAttributes": false,
+          "locked": false
+        }
+      ],
+      "domainName": "hcm",
+      "serviceName": "quadro-vagas"
+    },
+    {
+      "uri": "res://senior.com.br/hcm/quadro-vagas/normalizacao",
+      "name": "normalizacao",
+      "label": "Normalização de Cargos",
+      "description": "Sincronização entre quadro previsto e efetivo",
+      "actions": [
+        {
+          "name": "Visualizar",
+          "label": "Visualizar Normalizações",
+          "master": false,
+          "hasAttributes": false,
+          "locked": false
+        },
+        {
+          "name": "Executar",
+          "label": "Executar Normalização",
+          "master": false,
+          "hasAttributes": false,
+          "locked": false
+        },
+        {
+          "name": "Administrar",
+          "label": "Administrar Normalização",
+          "master": false,
+          "hasAttributes": false,
+          "locked": false
+        }
+      ],
+      "domainName": "hcm",
+      "serviceName": "quadro-vagas"
+    },
+    {
+      "uri": "res://senior.com.br/hcm/quadro-vagas/analytics",
+      "name": "analytics",
+      "label": "Analytics",
+      "description": "Análises e insights do quadro de vagas",
+      "actions": [
+        {
+          "name": "Visualizar",
+          "label": "Visualizar Analytics",
+          "master": false,
+          "hasAttributes": false,
+          "locked": false
+        },
+        {
+          "name": "Exportar",
+          "label": "Exportar Dados",
+          "master": false,
+          "hasAttributes": false,
+          "locked": false
+        },
+        {
+          "name": "Administrar",
+          "label": "Administrar Analytics",
+          "master": false,
+          "hasAttributes": false,
+          "locked": false
+        }
+      ],
+      "domainName": "hcm",
+      "serviceName": "quadro-vagas"
+    },
+    {
+      "uri": "res://senior.com.br/hcm/quadro-vagas/integration",
+      "name": "integration",
+      "label": "Monitoramento de Integração",
+      "description": "Monitoramento e configuração de integrações",
+      "actions": [
+        {
+          "name": "Visualizar",
+          "label": "Visualizar Integrações",
+          "master": false,
+          "hasAttributes": false,
+          "locked": false
+        },
+        {
+          "name": "Configurar",
+          "label": "Configurar Integrações",
+          "master": false,
+          "hasAttributes": false,
+          "locked": false
+        },
+        {
+          "name": "Administrar",
+          "label": "Administrar Integrações",
+          "master": false,
+          "hasAttributes": false,
+          "locked": false
+        }
+      ],
+      "domainName": "hcm",
+      "serviceName": "quadro-vagas"
+    },
+    {
+      "uri": "res://senior.com.br/hcm/quadro-vagas/users",
+      "name": "users",
+      "label": "Gerenciamento de Usuários",
+      "description": "Administração de usuários e permissões",
+      "actions": [
+        {
+          "name": "Visualizar",
+          "label": "Visualizar Usuários",
+          "master": false,
+          "hasAttributes": false,
+          "locked": false
+        },
+        {
+          "name": "Criar",
+          "label": "Criar Usuário",
+          "master": false,
+          "hasAttributes": false,
+          "locked": false
+        },
+        {
+          "name": "Atualizar",
+          "label": "Atualizar Usuário",
+          "master": false,
+          "hasAttributes": false,
+          "locked": false
+        },
+        {
+          "name": "Excluir",
+          "label": "Excluir Usuário",
+          "master": false,
+          "hasAttributes": false,
+          "locked": false
+        },
+        {
+          "name": "Administrar",
+          "label": "Administrar Usuários",
+          "master": false,
+          "hasAttributes": false,
+          "locked": false
+        }
+      ],
+      "domainName": "hcm",
+      "serviceName": "quadro-vagas"
+    },
+    {
+      "uri": "res://senior.com.br/hcm/quadro-vagas/config",
+      "name": "config",
+      "label": "Configurações",
+      "description": "Configurações gerais do sistema",
+      "actions": [
+        {
+          "name": "Visualizar",
+          "label": "Visualizar Configurações",
+          "master": false,
+          "hasAttributes": false,
+          "locked": false
+        },
+        {
+          "name": "Atualizar",
+          "label": "Atualizar Configurações",
+          "master": false,
+          "hasAttributes": false,
+          "locked": false
+        },
+        {
+          "name": "Administrar",
+          "label": "Administrar Configurações",
+          "master": false,
+          "hasAttributes": false,
+          "locked": false
+        }
+      ],
+      "domainName": "hcm",
+      "serviceName": "quadro-vagas"
+    },
+    {
+      "uri": "res://senior.com.br/hcm/quadro-vagas/audit",
+      "name": "audit",
+      "label": "Auditoria",
+      "description": "Logs de auditoria e rastreabilidade",
+      "actions": [
+        {
+          "name": "Visualizar",
+          "label": "Visualizar Logs de Auditoria",
+          "master": false,
+          "hasAttributes": false,
+          "locked": false
+        },
+        {
+          "name": "Exportar",
+          "label": "Exportar Logs",
+          "master": false,
+          "hasAttributes": false,
+          "locked": false
+        },
+        {
+          "name": "Administrar",
+          "label": "Administrar Auditoria",
+          "master": false,
+          "hasAttributes": false,
+          "locked": false
+        }
+      ],
+      "domainName": "hcm",
+      "serviceName": "quadro-vagas"
+    }
+  ]
+}

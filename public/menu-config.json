@@ -1,0 +1,148 @@
+{
+  "domain": "hcm",
+  "service": "quadro-vagas",
+  "menu": {
+    "children": [
+      {
+        "id": "res://senior.com.br/hcm/quadro-vagas/manager",
+        "label": "Gestão de Quadro de Lotação",
+        "labelI18n": "platform.backend.hcm_quadro_vagas_menu_manager",
+        "children": [
+          {
+            "id": "res://senior.com.br/hcm/quadro-vagas/dashboard",
+            "label": "Dashboard",
+            "labelI18n": "platform.backend.hcm_quadro_vagas_menu_dashboard",
+            "_auth": {
+              "resource": "res://senior.com.br/hcm/quadro-vagas/dashboard",
+              "permission": "Visualizar"
+            },
+            "path": {
+              "category": "CurrentTab",
+              "menuId": "https://hackathon-quadro-vagas.lovable.app/dashboard?hideMenu=true",
+              "withCredentials": true
+            }
+          },
+          {
+            "id": "res://senior.com.br/hcm/quadro-vagas/quadro",
+            "label": "Quadro de Lotação",
+            "labelI18n": "platform.backend.hcm_quadro_vagas_menu_quadro",
+            "_auth": {
+              "resource": "res://senior.com.br/hcm/quadro-vagas/quadro",
+              "permission": "Visualizar"
+            },
+            "path": {
+              "category": "CurrentTab",
+              "menuId": "https://hackathon-quadro-vagas.lovable.app/quadro?hideMenu=true",
+              "withCredentials": true
+            }
+          },
+          {
+            "id": "res://senior.com.br/hcm/quadro-vagas/propostas",
+            "label": "Propostas de Alteração",
+            "labelI18n": "platform.backend.hcm_quadro_vagas_menu_propostas",
+            "_auth": {
+              "resource": "res://senior.com.br/hcm/quadro-vagas/propostas",
+              "permission": "Visualizar"
+            },
+            "path": {
+              "category": "CurrentTab",
+              "menuId": "https://hackathon-quadro-vagas.lovable.app/propostas?hideMenu=true",
+              "withCredentials": true
+            }
+          },
+          {
+            "id": "res://senior.com.br/hcm/quadro-vagas/normalizacao",
+            "label": "Normalização de Cargos",
+            "labelI18n": "platform.backend.hcm_quadro_vagas_menu_normalizacao",
+            "_auth": {
+              "resource": "res://senior.com.br/hcm/quadro-vagas/normalizacao",
+              "permission": "Visualizar"
+            },
+            "path": {
+              "category": "CurrentTab",
+              "menuId": "https://hackathon-quadro-vagas.lovable.app/normalizacao?hideMenu=true",
+              "withCredentials": true
+            }
+          },
+          {
+            "id": "res://senior.com.br/hcm/quadro-vagas/analytics",
+            "label": "Analytics",
+            "labelI18n": "platform.backend.hcm_quadro_vagas_menu_analytics",
+            "_auth": {
+              "resource": "res://senior.com.br/hcm/quadro-vagas/analytics",
+              "permission": "Visualizar"
+            },
+            "path": {
+              "category": "CurrentTab",
+              "menuId": "https://hackathon-quadro-vagas.lovable.app/analytics?hideMenu=true",
+              "withCredentials": true
+            }
+          },
+          {
+            "id": "res://senior.com.br/hcm/quadro-vagas/integration",
+            "label": "Monitoramento de Integração",
+            "labelI18n": "platform.backend.hcm_quadro_vagas_menu_integration",
+            "_auth": {
+              "resource": "res://senior.com.br/hcm/quadro-vagas/integration",
+              "permission": "Visualizar"
+            },
+            "path": {
+              "category": "CurrentTab",
+              "menuId": "https://hackathon-quadro-vagas.lovable.app/integration?hideMenu=true",
+              "withCredentials": true
+            }
+          }
+        ]
+      },
+      {
+        "id": "res://senior.com.br/hcm/quadro-vagas/admin",
+        "label": "Administração",
+        "labelI18n": "platform.backend.hcm_quadro_vagas_menu_admin",
+        "children": [
+          {
+            "id": "res://senior.com.br/hcm/quadro-vagas/users",
+            "label": "Gerenciamento de Usuários",
+            "labelI18n": "platform.backend.hcm_quadro_vagas_menu_users",
+            "_auth": {
+              "resource": "res://senior.com.br/hcm/quadro-vagas/users",
+              "permission": "Visualizar"
+            },
+            "path": {
+              "category": "CurrentTab",
+              "menuId": "https://hackathon-quadro-vagas.lovable.app/users?hideMenu=true",
+              "withCredentials": true
+            }
+          },
+          {
+            "id": "res://senior.com.br/hcm/quadro-vagas/config",
+            "label": "Configurações",
+            "labelI18n": "platform.backend.hcm_quadro_vagas_menu_config",
+            "_auth": {
+              "resource": "res://senior.com.br/hcm/quadro-vagas/config",
+              "permission": "Visualizar"
+            },
+            "path": {
+              "category": "CurrentTab",
+              "menuId": "https://hackathon-quadro-vagas.lovable.app/config?hideMenu=true",
+              "withCredentials": true
+            }
+          },
+          {
+            "id": "res://senior.com.br/hcm/quadro-vagas/audit",
+            "label": "Auditoria",
+            "labelI18n": "platform.backend.hcm_quadro_vagas_menu_audit",
+            "_auth": {
+              "resource": "res://senior.com.br/hcm/quadro-vagas/audit",
+              "permission": "Visualizar"
+            },
+            "path": {
+              "category": "CurrentTab",
+              "menuId": "https://hackathon-quadro-vagas.lovable.app/audit?hideMenu=true",
+              "withCredentials": true
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

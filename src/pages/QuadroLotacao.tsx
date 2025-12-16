@@ -49,6 +49,8 @@ import { PostoFormDialog } from '@/components/quadro/PostoFormDialog';
 import { PostoDetalhesDialog } from '@/components/quadro/PostoDetalhesDialog';
 import { ReservasTab } from '@/components/quadro/ReservasTab';
 import { FuncoesTab } from '@/components/quadro/FuncoesTab';
+import { ManutencaoTab } from '@/components/quadro/ManutencaoTab';
+import { DefinicoesTab } from '@/components/quadro/DefinicoesTab';
 
 // Dados mockados para demonstração
 const MOCK_POSTOS = [
@@ -294,142 +296,11 @@ export default function QuadroLotacao() {
           <TabsTrigger value="manutencao">Manutenção do Quadro</TabsTrigger>
           <TabsTrigger value="reservas">Reservas</TabsTrigger>
           <TabsTrigger value="funcoes">Funções</TabsTrigger>
+          <TabsTrigger value="definicoes">Definições por Usuário</TabsTrigger>
         </TabsList>
 
         <TabsContent value="manutencao" className="space-y-4">
-          {/* Filtros */}
-          <Card>
-            <CardContent className="p-4">
-              <div className="flex flex-col lg:flex-row gap-4">
-                <div className="flex-1 relative">
-                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                  <Input
-                    placeholder="Buscar por código, nome ou cargo..."
-                    className="pl-10"
-                    value={searchTerm}
-                    onChange={(e) => setSearchTerm(e.target.value)}
-                  />
-                </div>
-                <Select value={filialFilter} onValueChange={setFilialFilter}>
-                  <SelectTrigger className="w-full lg:w-48">
-                    <Building2 className="h-4 w-4 mr-2 text-muted-foreground" />
-                    <SelectValue placeholder="Filial" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {FILIAIS.map(filial => (
-                      <SelectItem key={filial} value={filial}>{filial}</SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-                <Select value={ccFilter} onValueChange={setCcFilter}>
-                  <SelectTrigger className="w-full lg:w-48">
-                    <FileSpreadsheet className="h-4 w-4 mr-2 text-muted-foreground" />
-                    <SelectValue placeholder="Centro de Custo" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {CENTROS_CUSTO.map(cc => (
-                      <SelectItem key={cc} value={cc}>{cc}</SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-                <Button 
-                  variant={showOnlyPcd ? "default" : "outline"} 
-                  size="icon"
-                  onClick={() => setShowOnlyPcd(!showOnlyPcd)}
-                  title="Filtrar apenas PcD"
-                >
-                  <Accessibility className="h-4 w-4" />
-                </Button>
-              </div>
-            </CardContent>
-          </Card>
-
-          {/* Tabela de Postos */}
-          <Card>
-            <CardHeader className="pb-3">
-              <div className="flex items-center justify-between">
-                <CardTitle className="text-lg">Postos de Trabalho</CardTitle>
-                <Badge variant="secondary">{filteredPostos.length} postos</Badge>
-              </div>
-            </CardHeader>
-            <CardContent className="p-0">
-              <div className="overflow-x-auto">
-                <Table>
-                  <TableHeader>
-                    <TableRow>
-                      <TableHead>Código</TableHead>
-                      <TableHead>Nome / Cargo</TableHead>
-                      <TableHead className="hidden md:table-cell">Filial</TableHead>
-                      <TableHead className="hidden lg:table-cell">Centro de Custo</TableHead>
-                      <TableHead className="text-center">Prev.</TableHead>
-                      <TableHead className="text-center">Efet.</TableHead>
-                      <TableHead className="text-center">Res.</TableHead>
-                      <TableHead>Status</TableHead>
-                      <TableHead className="w-12"></TableHead>
-                    </TableRow>
-                  </TableHeader>
-                  <TableBody>
-                    {filteredPostos.map((posto) => (
-                      <TableRow key={posto.id} className="group">
-                        <TableCell className="font-mono text-sm">{posto.codigo}</TableCell>
-                        <TableCell>
-                          <div className="flex items-center gap-2">
-                            <div>
-                              <p className="font-medium">{posto.nome}</p>
-                              <p className="text-sm text-muted-foreground">{posto.cargo}</p>
-                            </div>
-                            {posto.pcd_exclusivo && (
-                              <Badge variant="outline" className="text-xs">
-                                <Accessibility className="h-3 w-3 mr-1" />
-                                PcD
-                              </Badge>
-                            )}
-                          </div>
-                        </TableCell>
-                        <TableCell className="hidden md:table-cell text-muted-foreground">
-                          {posto.filial}
-                        </TableCell>
-                        <TableCell className="hidden lg:table-cell text-muted-foreground">
-                          {posto.centro_custo}
-                        </TableCell>
-                        <TableCell className="text-center font-medium">{posto.vagas_previstas}</TableCell>
-                        <TableCell className="text-center font-medium text-success">{posto.vagas_efetivas}</TableCell>
-                        <TableCell className="text-center font-medium text-warning">{posto.vagas_reservadas}</TableCell>
-                        <TableCell>{getStatusBadge(posto)}</TableCell>
-                        <TableCell>
-                          <DropdownMenu>
-                            <DropdownMenuTrigger asChild>
-                              <Button variant="ghost" size="icon" className="opacity-0 group-hover:opacity-100 transition-opacity">
-                                <MoreHorizontal className="h-4 w-4" />
-                              </Button>
-                            </DropdownMenuTrigger>
-                            <DropdownMenuContent align="end">
-                              <DropdownMenuItem onClick={() => handleView(posto)}>
-                                <Eye className="h-4 w-4 mr-2" />
-                                Visualizar
-                              </DropdownMenuItem>
-                              {isRHStaff() && (
-                                <>
-                                  <DropdownMenuItem onClick={() => handleEdit(posto)}>
-                                    <Edit className="h-4 w-4 mr-2" />
-                                    Editar
-                                  </DropdownMenuItem>
-                                  <DropdownMenuItem className="text-danger">
-                                    <Trash2 className="h-4 w-4 mr-2" />
-                                    Excluir
-                                  </DropdownMenuItem>
-                                </>
-                              )}
-                            </DropdownMenuContent>
-                          </DropdownMenu>
-                        </TableCell>
-                      </TableRow>
-                    ))}
-                  </TableBody>
-                </Table>
-              </div>
-            </CardContent>
-          </Card>
+          <ManutencaoTab />
         </TabsContent>
 
         <TabsContent value="reservas">
@@ -439,19 +310,11 @@ export default function QuadroLotacao() {
         <TabsContent value="funcoes">
           <FuncoesTab />
         </TabsContent>
-      </Tabs>
 
-      {/* Dialogs */}
-      <PostoFormDialog 
-        open={isFormOpen} 
-        onOpenChange={setIsFormOpen}
-        posto={editingPosto}
-      />
-      <PostoDetalhesDialog
-        open={isDetalhesOpen}
-        onOpenChange={setIsDetalhesOpen}
-        posto={selectedPosto}
-      />
+        <TabsContent value="definicoes">
+          <DefinicoesTab />
+        </TabsContent>
+      </Tabs>
     </div>
   );
 }

@@ -1,4 +1,5 @@
 import * as React from "react";
+import { memo } from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 
 import { cn } from "@/lib/utils";
@@ -22,8 +23,12 @@ const badgeVariants = cva(
 
 export interface BadgeProps extends React.HTMLAttributes<HTMLDivElement>, VariantProps<typeof badgeVariants> {}
 
-function Badge({ className, variant, ...props }: BadgeProps) {
+const BadgeComponent = ({ className, variant, ...props }: BadgeProps) => {
   return <div className={cn(badgeVariants({ variant }), className)} {...props} />;
-}
+};
 
-export { Badge, badgeVariants };
+// Memoized Badge component to prevent unnecessary re-renders
+export const Badge = memo(BadgeComponent);
+Badge.displayName = "Badge";
+
+export { badgeVariants };

@@ -1,0 +1,249 @@
+{
+  "domain": "hcm",
+  "domainLabel": "platform.authorization.hcm_label",
+  "domainDescription": "platform.authorization.hcm_description",
+  "service": "quadro-vagas",
+  "label": "platform.authorization.hcm_quadro_vagas_label",
+  "description": "platform.authorization.hcm_quadro_vagas_description",
+  "resources": [
+    {
+      "name": "dashboard",
+      "label": "platform.authorization.hcm_quadro_vagas_dashboard_label",
+      "description": "platform.authorization.hcm_quadro_vagas_dashboard_description",
+      "URI": "res://senior.com.br/hcm/quadro-vagas/dashboard",
+      "actions": [
+        {
+          "name": "Visualizar",
+          "label": "platform.authorization.hcm_quadro_vagas_view_label"
+        },
+        {
+          "name": "Visualizar Completo",
+          "label": "platform.authorization.hcm_quadro_vagas_view_full_label"
+        },
+        {
+          "name": "Visualizar Resumo",
+          "label": "platform.authorization.hcm_quadro_vagas_view_summary_label"
+        }
+      ]
+    },
+    {
+      "name": "quadro",
+      "label": "platform.authorization.hcm_quadro_vagas_quadro_label",
+      "description": "platform.authorization.hcm_quadro_vagas_quadro_description",
+      "URI": "res://senior.com.br/hcm/quadro-vagas/quadro",
+      "actions": [
+        {
+          "name": "Visualizar",
+          "label": "platform.authorization.hcm_quadro_vagas_view_label"
+        },
+        {
+          "name": "Criar",
+          "label": "platform.authorization.hcm_quadro_vagas_create_label"
+        },
+        {
+          "name": "Atualizar",
+          "label": "platform.authorization.hcm_quadro_vagas_update_label"
+        },
+        {
+          "name": "Excluir",
+          "label": "platform.authorization.hcm_quadro_vagas_delete_label"
+        },
+        {
+          "name": "Listar",
+          "label": "platform.authorization.hcm_quadro_vagas_list_label"
+        },
+        {
+          "name": "Gerenciar Completo",
+          "label": "platform.authorization.hcm_quadro_vagas_manage_full_label"
+        }
+      ]
+    },
+    {
+      "name": "normalizacao",
+      "label": "platform.authorization.hcm_quadro_vagas_normalizacao_label",
+      "description": "platform.authorization.hcm_quadro_vagas_normalizacao_description",
+      "URI": "res://senior.com.br/hcm/quadro-vagas/normalizacao",
+      "actions": [
+        {
+          "name": "Visualizar",
+          "label": "platform.authorization.hcm_quadro_vagas_view_label"
+        },
+        {
+          "name": "Criar",
+          "label": "platform.authorization.hcm_quadro_vagas_create_label"
+        },
+        {
+          "name": "Executar",
+          "label": "platform.authorization.hcm_quadro_vagas_execute_label"
+        },
+        {
+          "name": "Listar",
+          "label": "platform.authorization.hcm_quadro_vagas_list_label"
+        },
+        {
+          "name": "Gerenciar Completo",
+          "label": "platform.authorization.hcm_quadro_vagas_manage_full_label"
+        }
+      ]
+    },
+    {
+      "name": "propostas",
+      "label": "platform.authorization.hcm_quadro_vagas_propostas_label",
+      "description": "platform.authorization.hcm_quadro_vagas_propostas_description",
+      "URI": "res://senior.com.br/hcm/quadro-vagas/propostas",
+      "actions": [
+        {
+          "name": "Visualizar",
+          "label": "platform.authorization.hcm_quadro_vagas_view_label"
+        },
+        {
+          "name": "Criar",
+          "label": "platform.authorization.hcm_quadro_vagas_create_label"
+        },
+        {
+          "name": "Atualizar",
+          "label": "platform.authorization.hcm_quadro_vagas_update_label"
+        },
+        {
+          "name": "Aprovar Nivel 1",
+          "label": "platform.authorization.hcm_quadro_vagas_approve_n1_label"
+        },
+        {
+          "name": "Aprovar Nivel 2",
+          "label": "platform.authorization.hcm_quadro_vagas_approve_n2_label"
+        },
+        {
+          "name": "Aprovar Nivel 3",
+          "label": "platform.authorization.hcm_quadro_vagas_approve_n3_label"
+        },
+        {
+          "name": "Aprovar RH",
+          "label": "platform.authorization.hcm_quadro_vagas_approve_rh_label"
+        },
+        {
+          "name": "Rejeitar",
+          "label": "platform.authorization.hcm_quadro_vagas_reject_label"
+        },
+        {
+          "name": "Efetivar",
+          "label": "platform.authorization.hcm_quadro_vagas_activate_label"
+        },
+        {
+          "name": "Listar",
+          "label": "platform.authorization.hcm_quadro_vagas_list_label"
+        }
+      ]
+    },
+    {
+      "name": "analytics",
+      "label": "platform.authorization.hcm_quadro_vagas_analytics_label",
+      "description": "platform.authorization.hcm_quadro_vagas_analytics_description",
+      "URI": "res://senior.com.br/hcm/quadro-vagas/analytics",
+      "actions": [
+        {
+          "name": "Visualizar",
+          "label": "platform.authorization.hcm_quadro_vagas_view_label"
+        },
+        {
+          "name": "Visualizar Completo",
+          "label": "platform.authorization.hcm_quadro_vagas_view_full_label"
+        },
+        {
+          "name": "Visualizar Limitado",
+          "label": "platform.authorization.hcm_quadro_vagas_view_limited_label"
+        },
+        {
+          "name": "Exportar",
+          "label": "platform.authorization.hcm_quadro_vagas_export_label"
+        }
+      ]
+    },
+    {
+      "name": "users",
+      "label": "platform.authorization.hcm_quadro_vagas_users_label",
+      "description": "platform.authorization.hcm_quadro_vagas_users_description",
+      "master": true,
+      "URI": "res://senior.com.br/hcm/quadro-vagas/users",
+      "actions": [
+        {
+          "name": "Visualizar",
+          "label": "platform.authorization.hcm_quadro_vagas_view_label"
+        },
+        {
+          "name": "Criar",
+          "label": "platform.authorization.hcm_quadro_vagas_create_label"
+        },
+        {
+          "name": "Atualizar",
+          "label": "platform.authorization.hcm_quadro_vagas_update_label"
+        },
+        {
+          "name": "Excluir",
+          "label": "platform.authorization.hcm_quadro_vagas_delete_label"
+        },
+        {
+          "name": "Gerenciar Permissões",
+          "label": "platform.authorization.hcm_quadro_vagas_manage_permissions_label"
+        }
+      ]
+    },
+    {
+      "name": "config",
+      "label": "platform.authorization.hcm_quadro_vagas_config_label",
+      "description": "platform.authorization.hcm_quadro_vagas_config_description",
+      "master": true,
+      "URI": "res://senior.com.br/hcm/quadro-vagas/config",
+      "actions": [
+        {
+          "name": "Visualizar",
+          "label": "platform.authorization.hcm_quadro_vagas_view_label"
+        },
+        {
+          "name": "Atualizar",
+          "label": "platform.authorization.hcm_quadro_vagas_update_label"
+        },
+        {
+          "name": "Gerenciar Completo",
+          "label": "platform.authorization.hcm_quadro_vagas_manage_full_label"
+        }
+      ]
+    },
+    {
+      "name": "audit",
+      "label": "platform.authorization.hcm_quadro_vagas_audit_label",
+      "description": "platform.authorization.hcm_quadro_vagas_audit_description",
+      "URI": "res://senior.com.br/hcm/quadro-vagas/audit",
+      "actions": [
+        {
+          "name": "Visualizar",
+          "label": "platform.authorization.hcm_quadro_vagas_view_label"
+        },
+        {
+          "name": "Exportar",
+          "label": "platform.authorization.hcm_quadro_vagas_export_label"
+        }
+      ]
+    },
+    {
+      "name": "integration",
+      "label": "platform.authorization.hcm_quadro_vagas_integration_label",
+      "description": "platform.authorization.hcm_quadro_vagas_integration_description",
+      "master": true,
+      "URI": "res://senior.com.br/hcm/quadro-vagas/integration",
+      "actions": [
+        {
+          "name": "Visualizar",
+          "label": "platform.authorization.hcm_quadro_vagas_view_label"
+        },
+        {
+          "name": "Configurar",
+          "label": "platform.authorization.hcm_quadro_vagas_configure_label"
+        },
+        {
+          "name": "Executar",
+          "label": "platform.authorization.hcm_quadro_vagas_execute_label"
+        }
+      ]
+    }
+  ]
+}

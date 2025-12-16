@@ -32,43 +32,64 @@
     --accent: 209 90% 94%;
     --accent-foreground: 209 100% 40%;
 
-    /* Status Colors */
-    --success: 142 71% 45%;
+    /* Status Colors - SDS Exact Hex Values */
+    /* Success: #28A745 */
+    --success: 142 61% 41%;
     --success-foreground: 0 0% 100%;
     
-    --warning: 45 93% 47%;
-    --warning-foreground: 220 15% 20%;
+    /* Warning: #FFC107 */
+    --warning: 45 100% 51%;
+    --warning-foreground: 0 0% 20%;
     
+    /* Danger: #DC3545 */
     --danger: 354 70% 54%;
     --danger-foreground: 0 0% 100%;
 
+    /* Info: #17A2B8 */
     --info: 188 78% 41%;
     --info-foreground: 0 0% 100%;
+
+    /* Neutral: #6C757D */
+    --neutral: 210 9% 46%;
+    --neutral-foreground: 0 0% 100%;
+
+    /* Text Dark: #333333 */
+    --text-dark: 0 0% 20%;
+
+    /* Border: #E0E0E0 */
+    --border-sds: 0 0% 88%;
 
     --destructive: 354 70% 54%;
     --destructive-foreground: 0 0% 100%;
 
-    /* Borders & Inputs */
-    --border: 214 20% 88%;
-    --input: 214 20% 88%;
+    /* Borders & Inputs - SDS Exact Values */
+    /* Border: #E0E0E0 */
+    --border: 0 0% 88%;
+    --input: 0 0% 88%;
     --ring: 209 100% 56%;
 
     --radius: 0.5rem;
 
-    /* Sidebar */
-    --sidebar-background: 220 20% 14%;
-    --sidebar-foreground: 210 15% 85%;
+    /* Sidebar - SDS Light Theme */
+    /* Background: #F8F9FA */
+    --sidebar-background: 210 20% 98%;
+    --sidebar-foreground: 0 0% 20%;
     --sidebar-primary: 209 100% 56%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 220 18% 20%;
-    --sidebar-accent-foreground: 210 15% 95%;
-    --sidebar-border: 220 15% 22%;
+    /* Active background: #E8F4FF */
+    --sidebar-accent: 209 90% 94%;
+    --sidebar-accent-foreground: 209 100% 40%;
+    /* Border: #E0E0E0 */
+    --sidebar-border: 0 0% 88%;
     --sidebar-ring: 209 100% 56%;
 
-    /* SDS Shadows */
-    --shadow-low: 0 2px 4px hsla(220, 15%, 20%, 0.08);
-    --shadow-medium: 0 4px 12px hsla(220, 15%, 20%, 0.12);
-    --shadow-high: 0 8px 24px hsla(220, 15%, 20%, 0.16);
+    /* SDS Shadows - Exact Values from PRD */
+    /* Baixa: 0 2px 4px rgba(0,0,0,0.1) */
+    --shadow-low: 0 2px 4px rgba(0, 0, 0, 0.1);
+    /* Média: 0 4px 8px rgba(0,0,0,0.15) */
+    --shadow-medium: 0 4px 8px rgba(0, 0, 0, 0.15);
+    /* Alta: 0 8px 16px rgba(0,0,0,0.2) */
+    --shadow-high: 0 8px 16px rgba(0, 0, 0, 0.2);
   }
 
   .dark {
@@ -132,18 +153,31 @@
     @apply bg-background text-foreground font-sans antialiased;
   }
 
-  /* SDS Typography */
+  /* SDS Typography - Open Sans */
+  /* Base font-size: 14px conforme PRD */
+  body {
+    font-size: 14px;
+  }
+
   h1 {
     @apply text-3xl font-bold tracking-tight;
+    /* 32px conforme PRD */
   }
   h2 {
     @apply text-2xl font-semibold tracking-tight;
+    /* 24px conforme PRD */
   }
   h3 {
     @apply text-xl font-semibold;
+    /* 20px conforme PRD */
   }
   h4 {
     @apply text-lg font-medium;
+  }
+
+  /* Small text: 12px conforme PRD */
+  .text-sds-small {
+    font-size: 12px;
   }
 }
 
@@ -167,15 +201,28 @@
     box-shadow: var(--shadow-high);
   }
 
-  /* Animation utilities */
+  /* Animation utilities - SDS (200-300ms) */
   .animate-fade-in {
-    animation: fadeIn 0.3s ease-out;
+    animation: fadeIn 0.2s ease-out;
   }
   .animate-slide-up {
-    animation: slideUp 0.4s ease-out;
+    animation: slideUp 0.3s ease-out;
   }
   .animate-scale-in {
     animation: scaleIn 0.2s ease-out;
+  }
+
+  /* Focus states for accessibility - SDS */
+  *:focus-visible {
+    outline: 2px solid #1E90FF;
+    outline-offset: 2px;
+  }
+
+  /* Hover states - SDS */
+  button:hover,
+  a:hover,
+  [role="button"]:hover {
+    transition: all 0.2s ease;
   }
 }
 

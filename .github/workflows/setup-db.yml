@@ -1,0 +1,24 @@
+name: Setup Database Reminder
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - 'supabase/migrations/**'
+
+jobs:
+  reminder:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Database Setup Reminder
+        run: |
+          echo "⚠️  Lembrete: Execute as migrations manualmente no Supabase Dashboard"
+          echo ""
+          echo "Ordem de execução:"
+          echo "1. supabase/migrations/20251215141450_complete_schema.sql"
+          echo "2. supabase/migrations/00_SETUP_COMPLETO.sql"
+          echo ""
+          echo "Ou use: npm run db:migrate (se tiver Supabase CLI configurado)"
+

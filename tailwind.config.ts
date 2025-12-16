@@ -12,6 +12,15 @@ export default {
         "2xl": "1400px",
       },
     },
+    screens: {
+      // SDS Breakpoints conforme PRD PARTE 6
+      // Mobile: < 768px (1 coluna) - padrão
+      'sm': '768px',   // Tablet: 768px - 991px (2 colunas)
+      'md': '992px',   // Desktop: 992px - 1279px (3 colunas)
+      'lg': '1280px',  // Large: ≥ 1280px (4 colunas)
+      'xl': '1280px',
+      '2xl': '1400px',
+    },
     extend: {
       fontFamily: {
         sans: ["Open Sans", "Arial", "sans-serif"],
@@ -67,6 +76,10 @@ export default {
           DEFAULT: "hsl(var(--info))",
           foreground: "hsl(var(--info-foreground))",
         },
+        neutral: {
+          DEFAULT: "hsl(var(--neutral))",
+          foreground: "hsl(var(--neutral-foreground))",
+        },
         sidebar: {
           DEFAULT: "hsl(var(--sidebar-background))",
           foreground: "hsl(var(--sidebar-foreground))",
@@ -94,9 +107,9 @@ export default {
         sm: "calc(var(--radius) - 4px)",
       },
       boxShadow: {
-        "sds-low": "0 2px 4px hsla(220, 15%, 20%, 0.08)",
-        "sds-medium": "0 4px 12px hsla(220, 15%, 20%, 0.12)",
-        "sds-high": "0 8px 24px hsla(220, 15%, 20%, 0.16)",
+        "sds-low": "0 2px 4px rgba(0, 0, 0, 0.1)",
+        "sds-medium": "0 4px 8px rgba(0, 0, 0, 0.15)",
+        "sds-high": "0 8px 16px rgba(0, 0, 0, 0.2)",
       },
       keyframes: {
         "accordion-down": {

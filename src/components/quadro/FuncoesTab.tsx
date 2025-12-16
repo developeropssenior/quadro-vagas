@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -10,53 +11,57 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
-import { Shield, Users, Edit, Plus } from 'lucide-react';
+import { Shield, Users, Edit, Plus, Trash2, Loader2 } from 'lucide-react';
 import { useAuth } from '@/hooks/useAuth';
-
-const MOCK_FUNCOES = [
-  {
-    id: '1',
-    nome: 'Gestão Completa',
-    descricao: 'Criar, editar, excluir postos e gerenciar vagas',
-    permissoes: ['criar_posto', 'editar_posto', 'excluir_posto', 'gerenciar_vagas'],
-    usuarios: 3,
-  },
-  {
-    id: '2',
-    nome: 'Visualização',
-    descricao: 'Apenas visualizar quadro de lotação',
-    permissoes: ['visualizar_posto'],
-    usuarios: 12,
-  },
-  {
-    id: '3',
-    nome: 'Gestão de Reservas',
-    descricao: 'Criar e gerenciar reservas de vagas',
-    permissoes: ['visualizar_posto', 'criar_reserva', 'editar_reserva'],
-    usuarios: 5,
-  },
-  {
-    id: '4',
-    nome: 'Aprovador',
-    descricao: 'Aprovar alterações no quadro de lotação',
-    permissoes: ['visualizar_posto', 'aprovar_alteracao'],
-    usuarios: 4,
-  },
-];
+import { useFuncoes, useDeleteFuncao } from '@/hooks/useFuncoes';
+import { FuncaoFormDialog } from './FuncaoFormDialog';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from '@/components/ui/alert-dialog';
 
 const PERMISSOES_LABELS: Record<string, string> = {
-  criar_posto: 'Criar Posto',
-  editar_posto: 'Editar Posto',
-  excluir_posto: 'Excluir Posto',
-  gerenciar_vagas: 'Gerenciar Vagas',
-  visualizar_posto: 'Visualizar',
-  criar_reserva: 'Criar Reserva',
-  editar_reserva: 'Editar Reserva',
-  aprovar_alteracao: 'Aprovar Alterações',
+  incluir_cargo: 'Incluir Cargo',
+  alterar_cargo: 'Alterar Cargo',
+  deletar_cargo: 'Deletar Cargo',
+  criticar_inclusao: 'Criticar Inclusão',
+  criticar_transferencia: 'Criticar Transferência',
+  gerar_normalizacao: 'Gerar Normalização',
+  aprovar_propostas: 'Aprovar Propostas',
 };
 
 export function FuncoesTab() {
   const { isRHStaff } = useAuth();
+  const [showFormDialog, setShowFormDialog] = useState(false);
+  const [selectedFuncao, setSelectedFuncao] = useState<string | null>(null);
+  const [funcaoToDelete, setFuncaoToDelete] = useState<string | null>(null);
+
+  const { data: funcoes, isLoading } = useFuncoes();
+  const deleteMutation = useDeleteFuncao();
+
+  const handleDelete = () => {
+    if (funcaoToDelete) {
+      deleteMutation.mutate(funcaoToDelete, {
+        onSuccess: () => {
+          setFuncaoToDelete(null);
+        },
+      });
+    }
+  };
+
+  if (isLoading) {
+    return (
+      <div className="flex items-center justify-center py-12">
+        <Loader2 className="h-8 w-8 animate-spin text-muted-foreground" />
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-6">
@@ -84,7 +89,10 @@ export function FuncoesTab() {
             <CardDescription>Gerencie as permissões de acesso ao quadro</CardDescription>
           </div>
           {isRHStaff() && (
-            <Button size="sm">
+            <Button size="sm" onClick={() => {
+              setSelectedFuncao(null);
+              setShowFormDialog(true);
+            }}>
               <Plus className="h-4 w-4 mr-2" />
               Nova Função
             </Button>
@@ -102,45 +110,103 @@ export function FuncoesTab() {
               </TableRow>
             </TableHeader>
             <TableBody>
-              {MOCK_FUNCOES.map((funcao) => (
-                <TableRow key={funcao.id}>
-                  <TableCell>
-                    <div>
-                      <p className="font-medium">{funcao.nome}</p>
-                      <p className="text-sm text-muted-foreground">{funcao.descricao}</p>
-                    </div>
+              {!funcoes || funcoes.length === 0 ? (
+                <TableRow>
+                  <TableCell colSpan={5} className="text-center text-muted-foreground py-8">
+                    Nenhuma função encontrada
                   </TableCell>
-                  <TableCell className="hidden md:table-cell">
-                    <div className="flex flex-wrap gap-1">
-                      {funcao.permissoes.map((perm) => (
-                        <Badge key={perm} variant="secondary" className="text-xs">
-                          {PERMISSOES_LABELS[perm] || perm}
-                        </Badge>
-                      ))}
-                    </div>
-                  </TableCell>
-                  <TableCell className="text-center">
-                    <div className="flex items-center justify-center gap-1">
-                      <Users className="h-4 w-4 text-muted-foreground" />
-                      <span className="font-medium">{funcao.usuarios}</span>
-                    </div>
-                  </TableCell>
-                  <TableCell className="text-center">
-                    <Switch defaultChecked disabled={!isRHStaff()} />
-                  </TableCell>
-                  {isRHStaff() && (
-                    <TableCell>
-                      <Button variant="ghost" size="icon">
-                        <Edit className="h-4 w-4" />
-                      </Button>
-                    </TableCell>
-                  )}
                 </TableRow>
-              ))}
+              ) : (
+                funcoes.map((funcao) => {
+                  const permissoesAtivas = Object.entries(funcao.permissoes || {})
+                    .filter(([_, value]) => value)
+                    .map(([key]) => key);
+
+                  return (
+                    <TableRow key={funcao.id}>
+                      <TableCell>
+                        <div>
+                          <p className="font-medium">{funcao.nome}</p>
+                          <p className="text-sm text-muted-foreground">{funcao.descricao || '-'}</p>
+                        </div>
+                      </TableCell>
+                      <TableCell className="hidden md:table-cell">
+                        <div className="flex flex-wrap gap-1">
+                          {permissoesAtivas.length > 0 ? (
+                            permissoesAtivas.map((perm) => (
+                              <Badge key={perm} variant="secondary" className="text-xs">
+                                {PERMISSOES_LABELS[perm] || perm}
+                              </Badge>
+                            ))
+                          ) : (
+                            <span className="text-xs text-muted-foreground">Nenhuma permissão</span>
+                          )}
+                        </div>
+                      </TableCell>
+                      <TableCell className="text-center">
+                        <div className="flex items-center justify-center gap-1">
+                          <Users className="h-4 w-4 text-muted-foreground" />
+                          <span className="font-medium">-</span>
+                        </div>
+                      </TableCell>
+                      <TableCell className="text-center">
+                        <Switch checked={funcao.ativo} disabled={!isRHStaff()} />
+                      </TableCell>
+                      {isRHStaff() && (
+                        <TableCell>
+                          <div className="flex items-center gap-2">
+                            <Button
+                              variant="ghost"
+                              size="icon"
+                              onClick={() => {
+                                setSelectedFuncao(funcao.id);
+                                setShowFormDialog(true);
+                              }}
+                            >
+                              <Edit className="h-4 w-4" />
+                            </Button>
+                            <Button
+                              variant="ghost"
+                              size="icon"
+                              onClick={() => setFuncaoToDelete(funcao.id)}
+                            >
+                              <Trash2 className="h-4 w-4 text-danger" />
+                            </Button>
+                          </div>
+                        </TableCell>
+                      )}
+                    </TableRow>
+                  );
+                })
+              )}
             </TableBody>
           </Table>
         </CardContent>
       </Card>
+
+      {/* Dialogs */}
+      <FuncaoFormDialog
+        open={showFormDialog}
+        onOpenChange={setShowFormDialog}
+        funcao={selectedFuncao ? funcoes?.find((f) => f.id === selectedFuncao) || null : null}
+      />
+
+      <AlertDialog open={!!funcaoToDelete} onOpenChange={(open) => !open && setFuncaoToDelete(null)}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Confirmar exclusão</AlertDialogTitle>
+            <AlertDialogDescription>
+              Tem certeza que deseja remover esta função? Esta ação não pode ser desfeita.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancelar</AlertDialogCancel>
+            <AlertDialogAction onClick={handleDelete} className="bg-danger text-danger-foreground">
+              Deletar
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
   );
 }

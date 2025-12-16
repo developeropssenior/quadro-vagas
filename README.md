@@ -71,6 +71,36 @@ Este projeto utiliza Supabase como backend. Você precisará:
 2. Obter a URL do projeto e a chave pública (anon key)
 3. Configurar essas credenciais no arquivo `.env`
 
+### Setup Automático do Banco de Dados
+
+**Método Rápido (Recomendado):**
+
+1. Acesse: Supabase Dashboard > SQL Editor
+2. Execute o arquivo: `supabase/migrations/00_SETUP_COMPLETO.sql`
+3. Aguarde 1-2 minutos
+4. Recarregue a aplicação
+
+**Método Alternativo (Supabase CLI):**
+
+```bash
+# Instalar Supabase CLI
+npm install -g supabase
+
+# Linkar ao projeto
+supabase link --project-ref seu-project-ref
+
+# Aplicar migrations
+supabase db push
+```
+
+**Validação:**
+
+```bash
+npm run db:setup
+```
+
+Para mais detalhes, consulte: `docs/SETUP_INICIAL.md`
+
 As migrations do banco de dados estão localizadas em `supabase/migrations/` e podem ser aplicadas através do Supabase CLI ou pelo painel do Supabase.
 
 ## 📁 Estrutura do projeto

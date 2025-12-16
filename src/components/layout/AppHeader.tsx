@@ -1,4 +1,4 @@
-import { Bell, Search, ChevronDown, Menu, LogOut, User, Settings, Shield } from "lucide-react";
+import { Search, ChevronDown, Menu, LogOut, User, Settings, Shield, Briefcase, Lock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -10,13 +10,30 @@ import {
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { useAuth } from "@/hooks/useAuth";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import { toast } from "sonner";
+import { NotificationCenter } from "@/components/notifications/NotificationCenter";
+import { GlobalFilters, type GlobalFiltersState } from "./GlobalFilters";
+import { useState } from "react";
 
 interface AppHeaderProps {
   onMenuToggle: () => void;
   hideMenuButton?: boolean;
+  globalFilters?: GlobalFiltersState;
+  onGlobalFiltersChange?: (filters: GlobalFiltersState) => void;
 }
+
+// Mapeamento de rotas para títulos
+const ROUTE_TITLES: Record<string, string> = {
+  '/': 'Dashboard',
+  '/dashboard': 'Dashboard',
+  '/quadro': 'Quadro de Lotação',
+  '/normalizacao': 'Normalização',
+  '/propostas': 'Propostas',
+  '/analytics': 'Analytics',
+  '/lgpd/titular': 'Portal do Titular',
+  '/configuracoes': 'Configurações',
+};
 
 const ROLE_LABELS: Record<string, { label: string; color: string }> = {
   rh_admin: { label: 'RH Admin', color: 'bg-danger text-danger-foreground' },
@@ -25,9 +42,28 @@ const ROLE_LABELS: Record<string, { label: string; color: string }> = {
   analista_rh: { label: 'Analista RH', color: 'bg-success text-success-foreground' },
 };
 
-export function AppHeader({ onMenuToggle, hideMenuButton = false }: AppHeaderProps) {
+export function AppHeader({ 
+  onMenuToggle, 
+  hideMenuButton = false,
+  globalFilters: externalFilters,
+  onGlobalFiltersChange,
+}: AppHeaderProps) {
   const { user, signOut } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
+  const [localFilters, setLocalFilters] = useState<GlobalFiltersState>({});
+  
+  const globalFilters = externalFilters || localFilters;
+  const handleFiltersChange = (filters: GlobalFiltersState) => {
+    if (externalFilters) {
+      onGlobalFiltersChange?.(filters);
+    } else {
+      setLocalFilters(filters);
+    }
+  };
+
+  // Obter título da página atual
+  const pageTitle = ROUTE_TITLES[location.pathname] || 'Dashboard';
 
   const handleSignOut = async () => {
     await signOut();
@@ -49,30 +85,42 @@ export function AppHeader({ onMenuToggle, hideMenuButton = false }: AppHeaderPro
   const roleInfo = primaryRole ? ROLE_LABELS[primaryRole] : null;
 
   return (
-    <header className="h-16 border-b border-border bg-card flex items-center justify-between px-4 lg:px-6 sticky top-0 z-40">
-      <div className="flex items-center gap-4">
+    <header className="h-14 md:h-16 border-b border-border bg-white flex items-center justify-between px-2 md:px-4 lg:px-6 sticky top-0 z-40">
+      {/* Esquerda: Logo + Título */}
+      <div className="flex items-center gap-3 min-w-0 flex-shrink">
         {!hideMenuButton && (
           <Button
             variant="ghost"
             size="icon"
             onClick={onMenuToggle}
-            className="lg:hidden"
+            className="lg:hidden h-9 w-9"
+            aria-label="Abrir menu"
           >
             <Menu className="h-5 w-5" />
           </Button>
         )}
         
-        <div className="hidden md:flex items-center gap-2 bg-secondary/50 rounded-lg px-3 py-2 w-64 lg:w-80">
-          <Search className="h-4 w-4 text-muted-foreground" />
-          <Input
-            type="search"
-            placeholder="Buscar postos, colaboradores..."
-            className="border-0 bg-transparent h-auto p-0 focus-visible:ring-0 placeholder:text-muted-foreground/70"
-          />
+        {/* Logo */}
+        <div className="h-8 w-8 rounded-lg bg-primary flex items-center justify-center flex-shrink-0">
+          <Briefcase className="h-5 w-5 text-primary-foreground" />
         </div>
+        
+        {/* Título */}
+        <h2 className="text-lg md:text-xl font-bold text-[#333333] truncate">
+          {pageTitle}
+        </h2>
       </div>
 
-      <div className="flex items-center gap-2 lg:gap-4">
+      {/* Centro: Filtros Globais (desktop) */}
+      <div className="hidden lg:flex items-center flex-1 justify-center px-4">
+        <GlobalFilters
+          filters={globalFilters}
+          onFiltersChange={handleFiltersChange}
+        />
+      </div>
+
+      {/* Direita: Badge + Notificações + Menu Usuário */}
+      <div className="flex items-center gap-2 lg:gap-4 flex-shrink-0">
         {/* Platform X Badge */}
         <Badge variant="outline" className="hidden sm:flex gap-1 text-xs">
           <Shield className="h-3 w-3" />
@@ -80,37 +128,7 @@ export function AppHeader({ onMenuToggle, hideMenuButton = false }: AppHeaderPro
         </Badge>
 
         {/* Notifications */}
-        <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <Button variant="ghost" size="icon" className="relative">
-              <Bell className="h-5 w-5" />
-              <Badge className="absolute -top-1 -right-1 h-5 w-5 flex items-center justify-center p-0 text-xs bg-danger text-danger-foreground">
-                3
-              </Badge>
-            </Button>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="end" className="w-80">
-            <div className="px-3 py-2 border-b">
-              <h4 className="font-semibold">Notificações</h4>
-            </div>
-            <DropdownMenuItem className="flex flex-col items-start gap-1 py-3">
-              <span className="font-medium text-sm">Proposta aprovada</span>
-              <span className="text-xs text-muted-foreground">
-                Proposta #1234 foi aprovada pelo Nível 2
-              </span>
-            </DropdownMenuItem>
-            <DropdownMenuItem className="flex flex-col items-start gap-1 py-3">
-              <span className="font-medium text-sm">Normalização concluída</span>
-              <span className="text-xs text-muted-foreground">
-                Quadro efetivo sincronizado com RH
-              </span>
-            </DropdownMenuItem>
-            <DropdownMenuSeparator />
-            <DropdownMenuItem className="justify-center text-primary">
-              Ver todas
-            </DropdownMenuItem>
-          </DropdownMenuContent>
-        </DropdownMenu>
+        <NotificationCenter />
 
         {/* User Menu */}
         <DropdownMenu>
@@ -144,6 +162,10 @@ export function AppHeader({ onMenuToggle, hideMenuButton = false }: AppHeaderPro
                 </Badge>
               )}
             </div>
+            <DropdownMenuItem onClick={() => navigate('/lgpd/titular')}>
+              <Lock className="mr-2 h-4 w-4" />
+              Portal do Titular (LGPD)
+            </DropdownMenuItem>
             <DropdownMenuItem>
               <User className="mr-2 h-4 w-4" />
               Meu Perfil

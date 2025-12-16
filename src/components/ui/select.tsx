@@ -17,7 +17,13 @@ const SelectTrigger = React.forwardRef<
   <SelectPrimitive.Trigger
     ref={ref}
     className={cn(
-      "flex h-10 w-full items-center justify-between rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 [&>span]:line-clamp-1",
+      // SDS Select Trigger Styles - PRD PARTE 6
+      "flex h-auto w-full items-center justify-between rounded border bg-white px-3 py-2 text-sm",
+      "border-[#E0E0E0] transition-all duration-200",
+      "placeholder:text-[#999999] placeholder:italic",
+      "focus:outline-none focus:border-2 focus:border-[#1E90FF] focus:ring-2 focus:ring-[#1E90FF]/20",
+      "disabled:cursor-not-allowed disabled:opacity-50 disabled:bg-[#F8F9FA]",
+      "[&>span]:line-clamp-1",
       className,
     )}
     {...props}
